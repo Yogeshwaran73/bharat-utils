@@ -10,5 +10,6 @@
  *   isValidPAN("") // false
  */
 export function isValidPAN(value: string): boolean {
-  throw new Error("isValidPAN is not implemented yet. Pick up issue #1!");
+  if (typeof value !== "string") return false;
+  return /^[A-Z]{5}\d{4}[A-Z]$/.test(value.trim().toUpperCase());
 }
