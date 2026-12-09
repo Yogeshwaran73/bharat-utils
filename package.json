@@ -1,21 +1,27 @@
 {
   "name": "@yogeshwarans7/bharat-utils",
-  "version": "0.1.1",
-  "description": "Tiny, zero-dependency helpers for Indian developers: PAN, GSTIN, IFSC, UPI, Aadhaar validation, ₹ lakh/crore formatting, financial-year dates and more.",
+  "version": "0.3.0",
+  "description": "Zero-dependency helpers for Indian developers: validate and parse PAN, GSTIN, IFSC, CIN, vehicle and licence numbers, split GST, build UPI links, format ₹ in lakh/crore and work with financial years.",
   "keywords": [
     "india",
     "pan",
     "gstin",
     "gst",
     "ifsc",
+    "micr",
     "upi",
+    "upi-link",
     "aadhaar",
+    "cin",
+    "driving-licence",
+    "vehicle-number",
+    "pincode",
     "inr",
     "rupee",
     "lakh",
     "crore",
-    "validation",
-    "pincode"
+    "financial-year",
+    "validation"
   ],
   "license": "MIT",
   "author": "Yogeshwaran73",
@@ -47,9 +53,12 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "format": "prettier --write src tests",
+    "lint": "prettier --check src tests"
   },
   "devDependencies": {
+    "prettier": "^3.10.2",
     "tsup": "^8.3.0",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"

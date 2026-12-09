@@ -1,16 +1,13 @@
+import { parsePAN } from "./parsePAN";
+
 /**
- * Checks whether a string is a validly formatted PAN (Permanent Account Number).
- *
- * A PAN has 5 uppercase letters, 4 digits and 1 uppercase letter.
- * Surrounding spaces are ignored and lowercase input is accepted.
+ * Checks the shape of a PAN: 5 letters, 4 digits, 1 letter, with a valid
+ * holder-type letter in 4th place. Spaces, hyphens and case are ignored.
  *
  * @example
- *   isValidPAN("ABCDE1234F") // true
- *   isValidPAN("abcde1234f") // true
- *   isValidPAN("ABCD1234F")  // false
- *   isValidPAN("")           // false
+ *   isValidPAN("ABCPK1234F") // true
+ *   isValidPAN("ABCDE1234F") // false, "D" isn't a holder type
  */
 export function isValidPAN(value: string): boolean {
-  if (typeof value !== "string") return false;
-  return /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(value.trim().toUpperCase());
+  return parsePAN(value) !== null;
 }

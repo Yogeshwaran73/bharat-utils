@@ -13,7 +13,7 @@ describe("STATES", () => {
   });
 
   it("includes Maharashtra with capital Mumbai", () => {
-    expect(STATES.find((s) => s.code === "MH")).toEqual({
+    expect(STATES.find((s) => s.code === "MH")).toMatchObject({
       name: "Maharashtra",
       code: "MH",
       capital: "Mumbai",

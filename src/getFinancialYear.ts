@@ -1,25 +1,20 @@
+import {
+  calendarDay,
+  financialYearStart,
+  requireDate,
+  twoDigits,
+  type DateOptions,
+} from "./internal/dates";
+
 /**
- * Get the Indian financial year label.
- *
- * TODO: Not implemented yet. See GitHub issue #26 and CONTRIBUTING.md.
+ * Indian financial year (April to March) as "FY 2026-27". Uses the date in
+ * India unless you pass another time zone.
  *
  * @example
- *   getFinancialYear(new Date(2026, 11, 5)) // "FY 2026-27"
- *   getFinancialYear(new Date(2026, 2, 31)) // "FY 2025-26"
- *   getFinancialYear(new Date(2026, 3, 1)) // "FY 2026-27"
+ *   getFinancialYear(new Date("2026-12-05"))           // "FY 2026-27"
+ *   getFinancialYear(new Date("2027-03-31T20:00:00Z")) // "FY 2027-28", already 1 April in India
  */
-export function getFinancialYear(date: Date): string {
-  if (!(date instanceof Date)) {
-    throw new TypeError("date must be a Date");
-  }
-
-  if (Number.isNaN(date.getTime())) {
-    throw new RangeError("date must be a valid Date");
-  }
-
-  const year = date.getFullYear();
-  const startYear = date.getMonth() >= 3 ? year : year - 1;
-  const endYear = (startYear + 1) % 100;
-
-  return `FY ${startYear}-${endYear.toString().padStart(2, "0")}`;
+export function getFinancialYear(date: Date, options: DateOptions = {}): string {
+  const start = financialYearStart(calendarDay(requireDate(date), options.timeZone));
+  return `FY ${start}-${twoDigits(start + 1)}`;
 }

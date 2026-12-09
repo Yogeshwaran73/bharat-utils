@@ -1,14 +1,13 @@
+import { mobileDigits } from "./internal/mobile";
+
 /**
- * Validate Indian mobile numbers.
- *
- * TODO: Not implemented yet. See GitHub issue #4 and CONTRIBUTING.md.
+ * Checks for a 10-digit Indian mobile number starting with 6, 7, 8 or 9.
+ * A +91, 91 or 0 prefix and any spaces or hyphens are fine.
  *
  * @example
- *   isValidIndianMobile("9876543210") // true
  *   isValidIndianMobile("+91 98765-43210") // true
- *   isValidIndianMobile("5876543210") // false
- *   isValidIndianMobile("98765") // false
+ *   isValidIndianMobile("5876543210")      // false
  */
 export function isValidIndianMobile(value: string): boolean {
-  throw new Error("isValidIndianMobile is not implemented yet. Pick up issue #4!");
+  return mobileDigits(value) !== null;
 }

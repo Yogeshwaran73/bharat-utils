@@ -25,9 +25,9 @@ describe("toLakhCrore", () => {
     expect(toLakhCrore(-250000)).toBe("-2.5 lakh");
   });
 
-  it("returns an empty string for invalid input", () => {
-    expect(toLakhCrore(NaN)).toBe("");
-    expect(toLakhCrore(Infinity)).toBe("");
-    expect(toLakhCrore("1000" as unknown as number)).toBe("");
+  it("throws on input that isn't a finite number", () => {
+    expect(() => toLakhCrore(NaN)).toThrow(TypeError);
+    expect(() => toLakhCrore(Infinity)).toThrow(TypeError);
+    expect(() => toLakhCrore("1000" as unknown as number)).toThrow(TypeError);
   });
 });

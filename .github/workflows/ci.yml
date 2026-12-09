@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [18, 20, 22]
+        node: [20, 22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,5 +18,11 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm install
       - run: npm run typecheck
+      - run: npm run lint
       - run: npm test
+      # Date helpers work in IST; make sure that doesn't depend on the
+      # machine's own zone. Kiritimati is UTC+14, as far from IST as it gets.
+      - run: npm test
+        env:
+          TZ: Pacific/Kiritimati
       - run: npm run build

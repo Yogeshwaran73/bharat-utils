@@ -1,6 +1,6 @@
-# Contributing to bharat-utils 🙌
+# Contributing to bharat-utils
 
-Thanks for helping! Most issues take **10–20 minutes**, and you don't need any experience with this codebase.
+Thanks for helping. Good first issues usually take 10 to 20 minutes and don't need any knowledge of the codebase.
 
 ## 1. Pick an issue
 
@@ -21,26 +21,36 @@ git checkout -b my-feature
 
 Every unfinished function (🚧 in the README) already has a file in `src/` with a stub that throws `"not implemented"`. Replace the stub with your code.
 
-**Copy the pattern from any finished function, for example:**
+`src/parsePAN.ts` with `tests/isValidPAN.test.ts` is a good one to copy from.
 
-- `src/isValidPincode.ts`: the implementation
-- `tests/isValidPincode.test.ts`: the tests
+### How the code is laid out
+
+- `src/<name>.ts`: one public helper (or a small family, like `parseMICR` and `isValidMICR`) per file.
+- `src/data/`: lookup tables. `states.ts` is the only place state names, GST codes and plate codes live; add or fix a code there and every helper picks it up.
+- `src/internal/`: shared plumbing that isn't exported. Use `compact()` from `internal/text.ts` to normalise identifiers (it drops spaces and hyphens and uppercases), and `calendarDay()` from `internal/dates.ts` whenever you need the date of a `Date`.
+
+### Conventions
+
+- `isValidX` returns a boolean and never throws. `parseX` returns an object or `null`. Formatters throw `TypeError` for the wrong type and `RangeError` for a value they can't handle.
+- Read dates through `calendarDay()`, never `getDate()`/`getMonth()`, so results don't depend on the machine's time zone.
+- Say where a rule comes from in a comment if it isn't obvious (an RBI circular, the Income Tax site, NPCI's spec).
+- Keep comments for the *why*. The code should say the *what*.
 
 Rules:
 
-- Only change the files listed in your issue (usually `src/<name>.ts` and a new `tests/<name>.test.ts`).
-- **Don't edit `src/index.ts`.** Exports are already there.
-- No new dependencies.
-- Never use real PAN, Aadhaar or phone numbers in tests. Use dummy values.
+- For a stub issue, only change the files it lists (usually `src/<name>.ts` and a new `tests/<name>.test.ts`). Stub exports are already in `src/index.ts`.
+- No runtime dependencies.
+- Never use real PAN, Aadhaar or phone numbers in tests. Make them up; for checksummed IDs, generate one that passes.
 
 ## 4. Test
 
 ```bash
 npm test            # run the tests
 npm run typecheck   # check types
+TZ=Pacific/Kiritimati npm test   # optional: what CI also runs, to catch time zone bugs
 ```
 
-Both must pass.
+All of them must pass.
 
 ## 5. Open a pull request
 

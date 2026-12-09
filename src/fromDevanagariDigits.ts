@@ -1,11 +1,14 @@
+import { requireString } from "./internal/text";
+
+const ZERO = 0x0966;
+
 /**
- * Convert Devanagari digits to 0-9.
+ * Turns Devanagari digits (०-९) into ASCII digits and leaves everything
+ * else alone, so "मूल्य ५००" becomes "मूल्य 500".
  *
  * @example
  *   fromDevanagariDigits("२०२६") // "2026"
- *   fromDevanagariDigits("मूल्य ५००") // "मूल्य 500"
  */
 export function fromDevanagariDigits(input: string): string {
-  const zero = "०".charCodeAt(0);
-  return input.replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - zero));
+  return requireString(input, "input").replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - ZERO));
 }

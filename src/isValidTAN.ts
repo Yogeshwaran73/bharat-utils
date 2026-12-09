@@ -1,12 +1,14 @@
+import { compact } from "./internal/text";
+
 /**
- * Validate TAN format.
- *
- * TODO: Not implemented yet. See GitHub issue #9 and CONTRIBUTING.md.
+ * Checks a TAN (Tax Deduction and Collection Account Number): 4 letters,
+ * 5 digits, 1 letter.
  *
  * @example
  *   isValidTAN("MUMA12345B") // true
- *   isValidTAN("MUM12345B") // false
+ *   isValidTAN("MUM12345B")  // false
  */
 export function isValidTAN(value: string): boolean {
-  throw new Error("isValidTAN is not implemented yet. Pick up issue #9!");
+  const tan = compact(value);
+  return tan !== null && /^[A-Z]{4}\d{5}[A-Z]$/.test(tan);
 }

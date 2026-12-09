@@ -1,16 +1,15 @@
+import { compact } from "./internal/text";
+
 /**
- * Validate HSN/SAC code format.
- *
- * An HSN (goods) or SAC (services) code is 4, 6 or 8 digits.
- * This checks the format only, not whether the code exists in the GST tariff.
+ * Checks an HSN or SAC code: 4, 6 or 8 digits. Invoices usually need 4 or 6
+ * depending on turnover, and 8 for exports.
  *
  * @example
- *   isValidHSN("8471") // true
- *   isValidHSN("847130") // true
+ *   isValidHSN("8471")     // true
  *   isValidHSN("84713010") // true
- *   isValidHSN("84713") // false
+ *   isValidHSN("84713")    // false
  */
 export function isValidHSN(value: string): boolean {
-  if (typeof value !== "string") return false;
-  return /^(\d{4}|\d{6}|\d{8})$/.test(value);
+  const code = compact(value);
+  return code !== null && /^\d{4}(?:\d{2}){0,2}$/.test(code);
 }

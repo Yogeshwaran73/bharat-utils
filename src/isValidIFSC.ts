@@ -1,14 +1,12 @@
+import { parseIFSC } from "./parseIFSC";
 
 /**
- * Validate bank IFSC code.
- *
- * TODO: Not implemented yet. See GitHub issue #3 and CONTRIBUTING.md.
+ * Checks IFSC format: 4 letters, a zero, then 6 letters or digits.
  *
  * @example
- * isValidIFSC("SBIN0001234") // true
- * isValidIFSC("HDFC0ABC123") // true
- * isValidIFSC("SBIN1001234") // false
+ *   isValidIFSC("hdfc0abc123") // true
+ *   isValidIFSC("SBIN1001234") // false
  */
 export function isValidIFSC(value: string): boolean {
-  return /^[A-Z]{4}0[A-Z0-9]{6}$/i.test(value);
+  return parseIFSC(value) !== null;
 }
