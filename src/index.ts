@@ -19,6 +19,7 @@ export { getStateFromGSTIN } from "./getStateFromGSTIN";
 export { splitGST, type GSTInput, type GSTBreakup } from "./splitGST";
 export { isValidCIN } from "./isValidCIN";
 export { parseCIN, type ParsedCIN } from "./parseCIN";
+export { isValidLLPIN } from "./isValidLLPIN";
 export { isValidHSN } from "./isValidHSN";
 
 // Banking and payments
