@@ -61,6 +61,7 @@ Works in Node 18+ and modern browsers. ESM and CommonJS builds, TypeScript types
 | `getStateFromGSTIN` | State from the first two digits |
 | `splitGST` | CGST + SGST/UTGST or IGST for a supply, exclusive or inclusive of tax |
 | `isValidCIN` / `parseCIN` | Listing status, industry code, state, year and company class |
+| `isValidLLPIN` | LLPIN format: 3 letters and 4 digits, e.g. `"AAA-1234"` |
 | `isValidHSN` | HSN/SAC code: 4, 6 or 8 digits |
 
 ### Banking and payments
