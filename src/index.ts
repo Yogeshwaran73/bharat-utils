@@ -13,6 +13,7 @@ export {
 export { isValidTAN } from "./isValidTAN";
 
 // Business
+export { isValidUdyamNumber, parseUdyamNumber, type ParsedUdyamNumber } from "./isValidUdyamNumber";
 export { isValidGSTIN } from "./isValidGSTIN";
 export { parseGSTIN, type ParsedGSTIN } from "./parseGSTIN";
 export { getStateFromGSTIN } from "./getStateFromGSTIN";
