@@ -14,7 +14,7 @@ export { isValidTAN } from "./isValidTAN";
 
 // Business
 export { isValidGSTIN } from "./isValidGSTIN";
-export { parseGSTIN, type ParsedGSTIN } from "./parseGSTIN";
+export { parseGSTIN, type ParsedGSTIN, type GSTRegistrationType } from "./parseGSTIN";
 export { getStateFromGSTIN } from "./getStateFromGSTIN";
 export { splitGST, type GSTInput, type GSTBreakup } from "./splitGST";
 export { isValidCIN } from "./isValidCIN";

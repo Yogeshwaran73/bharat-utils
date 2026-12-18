@@ -17,4 +17,14 @@ describe("isValidGSTIN", () => {
   it("should return false for an empty string", () => {
     expect(isValidGSTIN("")).toBe(false);
   });
+
+  it("accepts the special registrations that don't embed a PAN", () => {
+    expect(isValidGSTIN("0717AUS12345UNN")).toBe(true); // UN body / embassy
+    expect(isValidGSTIN("9917USA12345OS8")).toBe(true); // OIDAR
+    expect(isValidGSTIN("22AAAAA1234B1D5")).toBe(true); // TDS deductor
+  });
+
+  it("still rejects a special shape with a wrong check digit", () => {
+    expect(isValidGSTIN("0717AUS12345UN0")).toBe(false);
+  });
 });
