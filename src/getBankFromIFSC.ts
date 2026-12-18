@@ -6,6 +6,7 @@ import { BANKS } from "./data/banks";
  *
  * @example
  *   getBankFromIFSC("UTIB0000001") // "Axis Bank"
+ * @category Banking and payments
  */
 export function getBankFromIFSC(ifsc: string): string | null {
   if (typeof ifsc !== "string") return null;

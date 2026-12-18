@@ -40,6 +40,7 @@ function twoDigitWords(n: number): string {
  *   numberToWordsIndian(0) // "zero"
  *   numberToWordsIndian(123456) // "one lakh twenty-three thousand four hundred fifty-six"
  *   numberToWordsIndian(10000000) // "one crore"
+ * @category Numbers and money
  */
 export function numberToWordsIndian(n: number): string {
   if (!Number.isInteger(n) || n < 0 || n > 999999999) {

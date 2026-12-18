@@ -1,6 +1,8 @@
 import { byVehicleCode } from "./data/states";
 import { compact } from "./internal/text";
 
+/** The parts of a vehicle registration number.
+ * @category Places */
 export type ParsedVehicleNumber =
   | {
       type: "state";
@@ -33,6 +35,7 @@ export type ParsedVehicleNumber =
  *
  *   parseVehicleNumber("22 BH 1234 AB")
  *   // { type: "bharat", number: "22BH1234AB", year: 2022, serial: "1234", series: "AB" }
+ * @category Places
  */
 export function parseVehicleNumber(value: string): ParsedVehicleNumber | null {
   const number = compact(value);

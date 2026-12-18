@@ -7,6 +7,7 @@ import { parsePAN } from "./parsePAN";
  * @example
  *   isValidPAN("ABCPK1234F") // true
  *   isValidPAN("ABCDE1234F") // false, "D" isn't a holder type
+ * @category Identity and tax
  */
 export function isValidPAN(value: string): boolean {
   return parsePAN(value) !== null;

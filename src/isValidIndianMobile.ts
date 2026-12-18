@@ -7,6 +7,7 @@ import { mobileDigits } from "./internal/mobile";
  * @example
  *   isValidIndianMobile("+91 98765-43210") // true
  *   isValidIndianMobile("5876543210")      // false
+ * @category Phone
  */
 export function isValidIndianMobile(value: string): boolean {
   return mobileDigits(value) !== null;

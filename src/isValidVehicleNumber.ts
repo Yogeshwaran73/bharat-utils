@@ -7,6 +7,7 @@ import { parseVehicleNumber } from "./parseVehicleNumber";
  * @example
  *   isValidVehicleNumber("ka-01-mj-5678") // true
  *   isValidVehicleNumber("XX01AB1234")    // false, no such state code
+ * @category Places
  */
 export function isValidVehicleNumber(value: string): boolean {
   return parseVehicleNumber(value) !== null;

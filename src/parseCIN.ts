@@ -22,6 +22,8 @@ const COMPANY_CLASSES: Record<string, string> = {
   FTC: "Subsidiary of a foreign company",
 };
 
+/** The parts a CIN encodes.
+ * @category Business */
 export interface ParsedCIN {
   cin: string;
   listed: boolean;
@@ -46,6 +48,7 @@ export interface ParsedCIN {
  *   //   stateCode: "MH", state: "Maharashtra", yearOfIncorporation: 1973,
  *   //   companyClass: "PLC", companyClassLabel: "Public limited company",
  *   //   registrationNumber: "019786" }
+ * @category Business
  */
 export function parseCIN(value: string): ParsedCIN | null {
   const cin = compact(value);

@@ -12,6 +12,7 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
  *   toLakhCrore(250000)   // "2.5 lakh"
  *   toLakhCrore(9999999)  // "1 crore", since 99.99999 lakh rounds up
  *   toLakhCrore(99999)    // "99,999"
+ * @category Numbers and money
  */
 export function toLakhCrore(amount: number): string {
   requireFiniteNumber(amount, "amount");

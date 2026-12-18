@@ -10,6 +10,7 @@
  *   isValidUPI("shop.name-1@ybl") // true
  *   isValidUPI("yogesh") // false
  *   isValidUPI("a@b") // false
+ * @category Banking and payments
  */
 export function isValidUPI(value: string): boolean {
   if (typeof value !== "string") return false;

@@ -5,6 +5,8 @@ import { compact } from "./internal/text";
 /** What kind of GST registration a GSTIN is. */
 export type GSTRegistrationType = "regular" | "tds" | "tcs" | "uin" | "non-resident" | "oidar";
 
+/** The parts a GSTIN encodes.
+ * @category Business */
 export interface ParsedGSTIN {
   gstin: string;
   stateCode: string;
@@ -51,6 +53,7 @@ const YEAR_COUNTRY_SERIAL = /^\d{2}[A-Z]{3}\d{5}$/;
  *   parseGSTIN("27AAPFU0939F1ZV")
  *   // { gstin: "27AAPFU0939F1ZV", stateCode: "27", state: "Maharashtra",
  *   //   pan: "AAPFU0939F", entityNumber: "1", registrationType: "regular" }
+ * @category Business
  */
 export function parseGSTIN(value: string): ParsedGSTIN | null {
   const gstin = compact(value);
