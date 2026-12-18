@@ -11,6 +11,7 @@ export {
   type ParsedDrivingLicence,
 } from "./parseDrivingLicence";
 export { isValidTAN } from "./isValidTAN";
+export { isValidUAN } from "./isValidUAN";
 
 // Business
 export { isValidUdyamNumber, parseUdyamNumber, type ParsedUdyamNumber } from "./isValidUdyamNumber";
