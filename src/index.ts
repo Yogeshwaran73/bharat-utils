@@ -46,6 +46,7 @@ export { formatINR, type FormatINROptions } from "./formatINR";
 export { formatIndianNumber, parseIndianNumber } from "./indianNumbers";
 export { toLakhCrore } from "./toLakhCrore";
 export { numberToWordsIndian } from "./numberToWordsIndian";
+export { numberToWordsHindi } from "./numberToWordsHindi";
 export { toDevanagariDigits } from "./toDevanagariDigits";
 export { fromDevanagariDigits } from "./fromDevanagariDigits";
 export { toIndicDigits, fromIndicDigits, type IndicScript } from "./indicDigits";
