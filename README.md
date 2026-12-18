@@ -8,7 +8,7 @@ If you've ever copied a PAN regex off Stack Overflow, hand-rolled lakh/crore com
 [![npm](https://img.shields.io/npm/v/@yogeshwarans7/bharat-utils)](https://www.npmjs.com/package/@yogeshwarans7/bharat-utils)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-Languages: English · [मराठी](README.mr.md)
+Languages: English · [मराठी](README.mr.md) · [हिन्दी](README.hi.md)
 
 ```bash
 npm install @yogeshwarans7/bharat-utils
