@@ -58,6 +58,7 @@
     "lint": "prettier --check src tests"
   },
   "devDependencies": {
+    "fast-check": "^4.11.1",
     "prettier": "^3.10.2",
     "tsup": "^8.3.0",
     "typescript": "^5.6.0",
