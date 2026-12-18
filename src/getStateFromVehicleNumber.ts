@@ -8,6 +8,7 @@ import { compact } from "./internal/text";
  * @example
  *   getStateFromVehicleNumber("TS09EA1234") // "Telangana"
  *   getStateFromVehicleNumber("22BH1234AB") // null
+ * @category Places
  */
 export function getStateFromVehicleNumber(vehicleNumber: string): string | null {
   const number = compact(vehicleNumber);

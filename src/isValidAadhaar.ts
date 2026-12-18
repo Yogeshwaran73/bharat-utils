@@ -9,6 +9,7 @@ import { verhoeffValid } from "./internal/verhoeff";
  * @example
  *   isValidAadhaar("2345 6789 0124") // true (a made-up number)
  *   isValidAadhaar("234567890125")   // false, check digit is wrong
+ * @category Identity and tax
  */
 export function isValidAadhaar(value: string): boolean {
   const digits = compact(value);

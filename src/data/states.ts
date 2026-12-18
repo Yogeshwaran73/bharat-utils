@@ -1,3 +1,7 @@
+/**
+ * One state or union territory.
+ * @category Places
+ */
 export interface State {
   name: string;
   /** Short code, e.g. "MH". Usually the same letters as on vehicle plates. */
@@ -60,6 +64,11 @@ const rows: Row[] = [
   ["Puducherry", "PY", "Puducherry", "ut", "34", "PY"],
 ];
 
+/**
+ * Every state and union territory, with its capital, GST state codes and
+ * vehicle plate codes.
+ * @category Places
+ */
 export const STATES: readonly State[] = rows.map(([name, code, capital, type, gst, vehicle]) => ({
   name,
   code,

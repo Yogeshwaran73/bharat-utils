@@ -15,6 +15,8 @@ const ZERO_CODE_POINTS = {
   malayalam: 0x0d66,
 } as const;
 
+/** An Indian script that toIndicDigits and fromIndicDigits know.
+ * @category Numbers and money */
 export type IndicScript = keyof typeof ZERO_CODE_POINTS;
 
 const DIGIT_BY_CHAR = new Map<string, string>();
@@ -31,6 +33,7 @@ const ANY_INDIC_DIGIT = new RegExp(`[${Array.from(DIGIT_BY_CHAR.keys()).join("")
  * @example
  *   toIndicDigits("2026", "tamil") // "௨௦௨௬"
  *   toIndicDigits("2026", "bengali") // "২০২৬"
+ * @category Numbers and money
  */
 export function toIndicDigits(input: string, script: IndicScript): string {
   requireString(input, "input");
@@ -48,6 +51,7 @@ export function toIndicDigits(input: string, script: IndicScript): string {
  * @example
  *   fromIndicDigits("২০২৬") // "2026"
  *   fromIndicDigits("௨০২6") // "2026"
+ * @category Numbers and money
  */
 export function fromIndicDigits(input: string): string {
   return requireString(input, "input").replace(

@@ -6,6 +6,7 @@ import { parseGSTIN } from "./parseGSTIN";
  * @example
  *   isValidGSTIN("27AAPFU0939F1ZV") // true
  *   isValidGSTIN("27AAPFU0939F1ZA") // false, wrong checksum
+ * @category Business
  */
 export function isValidGSTIN(value: string): boolean {
   return parseGSTIN(value) !== null;

@@ -8,6 +8,7 @@ import { compact } from "./internal/text";
  *   isValidHSN("8471")     // true
  *   isValidHSN("84713010") // true
  *   isValidHSN("84713")    // false
+ * @category Business
  */
 export function isValidHSN(value: string): boolean {
   const code = compact(value);

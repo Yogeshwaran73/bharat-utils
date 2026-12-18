@@ -1,6 +1,8 @@
 import { byCode, byGstCode, STATES, UTGST_REGIONS, type State } from "./data/states";
 import { compact, requireFiniteNumber } from "./internal/text";
 
+/** What splitGST needs: an amount, a rate, whether it's tax-inclusive, and both places.
+ * @category Business */
 export interface GSTInput {
   /** In rupees. */
   amount: number;
@@ -14,6 +16,8 @@ export interface GSTInput {
   placeOfSupply: string;
 }
 
+/** The CGST/SGST/UTGST or IGST split of a supply.
+ * @category Business */
 export interface GSTBreakup {
   supplyType: "intra-state" | "inter-state";
   taxableValue: number;
@@ -49,6 +53,7 @@ function resolveState(input: string, field: string): State {
  *   splitGST({ amount: 1000, rate: 18, supplier: "27AAPFU0939F1ZV", placeOfSupply: "MH" })
  *   // { supplyType: "intra-state", taxableValue: 1000, cgst: 90, sgst: 90, utgst: 0,
  *   //   igst: 0, totalTax: 180, total: 1180 }
+ * @category Business
  */
 export function splitGST(input: GSTInput): GSTBreakup {
   const amount = requireFiniteNumber(input?.amount, "amount");

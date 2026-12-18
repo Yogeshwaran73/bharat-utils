@@ -2,6 +2,8 @@ import { byVehicleCode } from "./data/states";
 import { calendarDay } from "./internal/dates";
 import { compact } from "./internal/text";
 
+/** The parts a driving licence number encodes.
+ * @category Identity and tax */
 export interface ParsedDrivingLicence {
   /** Normalised to the 15-character form, e.g. "HR0619850034761". */
   licence: string;
@@ -24,6 +26,7 @@ export interface ParsedDrivingLicence {
  *   parseDrivingLicence("HR-0619850034761")
  *   // { licence: "HR0619850034761", stateCode: "HR", state: "Haryana",
  *   //   rtoCode: "06", yearOfIssue: 1985, serial: "0034761" }
+ * @category Identity and tax
  */
 export function parseDrivingLicence(value: string): ParsedDrivingLicence | null {
   const licence = compact(value);
@@ -47,6 +50,7 @@ export function parseDrivingLicence(value: string): ParsedDrivingLicence | null 
 /**
  * @example
  *   isValidDrivingLicence("MH12 20110012345") // true
+ * @category Identity and tax
  */
 export function isValidDrivingLicence(value: string): boolean {
   return parseDrivingLicence(value) !== null;

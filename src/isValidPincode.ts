@@ -9,6 +9,7 @@
  *   isValidPincode("110 001") // true
  *   isValidPincode("011001")  // false
  *   isValidPincode("11001")   // false
+ * @category Places
  */
 export function isValidPincode(value: string): boolean {
   if (typeof value !== "string") return false;
