@@ -101,6 +101,7 @@ Works in Node 18+ and modern browsers. ESM and CommonJS builds, TypeScript types
 | `fromDevanagariDigits` | `"२०२६"` → `"2026"` |
 | `toDevanagariDigits` | `"2026"` → `"२०२६"` |
 | `numberToWordsIndian` | `123456` → `"one lakh twenty-three thousand four hundred fifty-six"` |
+| `amountInWords` | `21.5` → `"Rupees Twenty-One and Fifty Paise Only"`; pass `{ case: "lower" }` for lowercase. |
 
 ### Dates
 
