@@ -7,6 +7,7 @@ import { mobileDigits } from "./internal/mobile";
  * @example
  *   formatIndianMobile("09876543210") // "+91 98765 43210"
  *   formatIndianMobile("12345")       // null
+ * @category Phone
  */
 export function formatIndianMobile(value: string): string | null {
   const digits = mobileDigits(value);

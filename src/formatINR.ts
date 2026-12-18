@@ -1,5 +1,7 @@
 import { requireFiniteNumber } from "./internal/text";
 
+/** Options for formatINR: digits after the decimal point and the rupee symbol.
+ * @category Numbers and money */
 export interface FormatINROptions {
   /** Digits after the decimal point. Defaults to 2. */
   decimals?: number;
@@ -30,6 +32,7 @@ function formatter(decimals: number, symbol: boolean): Intl.NumberFormat {
  *   formatINR(1234567)                  // "₹12,34,567.00"
  *   formatINR(1234567, { decimals: 0 }) // "₹12,34,567"
  *   formatINR(-1000, { symbol: false }) // "-1,000.00"
+ * @category Numbers and money
  */
 export function formatINR(amount: number, options: FormatINROptions = {}): string {
   requireFiniteNumber(amount, "amount");

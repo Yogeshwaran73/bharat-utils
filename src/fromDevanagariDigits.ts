@@ -8,6 +8,7 @@ const ZERO = 0x0966;
  *
  * @example
  *   fromDevanagariDigits("२०२६") // "2026"
+ * @category Numbers and money
  */
 export function fromDevanagariDigits(input: string): string {
   return requireString(input, "input").replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - ZERO));

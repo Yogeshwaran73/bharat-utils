@@ -1,6 +1,8 @@
 import { isValidUPI } from "./isValidUPI";
 import { requireFiniteNumber, requireString } from "./internal/text";
 
+/** What createUPILink can put in a UPI link.
+ * @category Banking and payments */
 export interface UPIPayment {
   /** The payee's UPI ID (VPA), e.g. "shop@okhdfcbank". */
   payeeAddress: string;
@@ -26,6 +28,7 @@ export interface UPIPayment {
  * @example
  *   createUPILink({ payeeAddress: "chai@okicici", payeeName: "Chai Point", amount: 40 })
  *   // "upi://pay?pa=chai%40okicici&pn=Chai%20Point&am=40.00&cu=INR"
+ * @category Banking and payments
  */
 export function createUPILink(payment: UPIPayment): string {
   const pa = requireString(payment?.payeeAddress, "payeeAddress").trim();
@@ -58,6 +61,8 @@ export function createUPILink(payment: UPIPayment): string {
   return `upi://pay?${query}`;
 }
 
+/** What parseUPILink reads out of a UPI link.
+ * @category Banking and payments */
 export interface ParsedUPILink {
   payeeAddress: string;
   payeeName: string | null;
@@ -81,6 +86,7 @@ const KNOWN = new Set(["pa", "pn", "am", "cu", "tn", "tr", "mc"]);
  *   parseUPILink("upi://pay?pa=chai%40okicici&pn=Chai%20Point&am=40.00&cu=INR")
  *   // { payeeAddress: "chai@okicici", payeeName: "Chai Point", amount: 40,
  *   //   currency: "INR", note: null, transactionRef: null, merchantCode: null, extra: {} }
+ * @category Banking and payments
  */
 export function parseUPILink(link: string): ParsedUPILink | null {
   if (typeof link !== "string") return null;

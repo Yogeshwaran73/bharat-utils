@@ -2,6 +2,8 @@ import { byGstCode, GST_SPECIAL_CODES } from "./data/states";
 import { gstinCheckChar } from "./internal/gstin";
 import { compact } from "./internal/text";
 
+/** The parts a GSTIN encodes.
+ * @category Business */
 export interface ParsedGSTIN {
   gstin: string;
   stateCode: string;
@@ -24,6 +26,7 @@ export interface ParsedGSTIN {
  *   parseGSTIN("27AAPFU0939F1ZV")
  *   // { gstin: "27AAPFU0939F1ZV", stateCode: "27", state: "Maharashtra",
  *   //   pan: "AAPFU0939F", entityNumber: "1" }
+ * @category Business
  */
 export function parseGSTIN(value: string): ParsedGSTIN | null {
   const gstin = compact(value);

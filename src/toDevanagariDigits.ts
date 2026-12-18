@@ -6,6 +6,7 @@ import { requireString } from "./internal/text";
  * @example
  *   toDevanagariDigits("2026") // "२०२६"
  *   toDevanagariDigits("Year 2026") // "Year २०२६"
+ * @category Numbers and money
  */
 export function toDevanagariDigits(input: string): string {
   return requireString(input, "input").replace(/[0-9]/g, (digit) =>

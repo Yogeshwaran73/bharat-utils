@@ -1,5 +1,7 @@
 import { compact } from "./internal/text";
 
+/** The parts of a cheque MICR code.
+ * @category Banking and payments */
 export interface ParsedMICR {
   micr: string;
   /** First three digits. Usually lines up with the city's PIN prefix. */
@@ -15,6 +17,7 @@ export interface ParsedMICR {
  * @example
  *   parseMICR("400240071")
  *   // { micr: "400240071", cityCode: "400", bankCode: "240", branchCode: "071" }
+ * @category Banking and payments
  */
 export function parseMICR(value: string): ParsedMICR | null {
   const micr = compact(value);
@@ -31,6 +34,7 @@ export function parseMICR(value: string): ParsedMICR | null {
 /**
  * @example
  *   isValidMICR("400 240 071") // true
+ * @category Banking and payments
  */
 export function isValidMICR(value: string): boolean {
   return parseMICR(value) !== null;

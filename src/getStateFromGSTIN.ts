@@ -7,6 +7,7 @@ import { byGstCode, GST_SPECIAL_CODES } from "./data/states";
  * @example
  *   getStateFromGSTIN("29AAAAA0000A1Z5") // "Karnataka"
  *   getStateFromGSTIN("00AAAAA0000A1Z5") // null
+ * @category Business
  */
 export function getStateFromGSTIN(gstin: string): string | null {
   if (typeof gstin !== "string") return null;

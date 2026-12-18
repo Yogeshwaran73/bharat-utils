@@ -1,5 +1,7 @@
 import { compact } from "./internal/text";
 
+/** The kinds of PAN holder the Income Tax Department issues.
+ * @category Identity and tax */
 export type PANHolderType =
   | "individual"
   | "company"
@@ -26,6 +28,8 @@ const HOLDER_TYPES: Record<string, PANHolderType> = {
   G: "government",
 };
 
+/** The parts a PAN encodes.
+ * @category Identity and tax */
 export interface ParsedPAN {
   pan: string;
   holderType: PANHolderType;
@@ -40,6 +44,7 @@ export interface ParsedPAN {
  * @example
  *   parsePAN("ABCPK1234F")
  *   // { pan: "ABCPK1234F", holderType: "individual", nameInitial: "K" }
+ * @category Identity and tax
  */
 export function parsePAN(value: string): ParsedPAN | null {
   const pan = compact(value);

@@ -7,6 +7,7 @@ import { compact } from "./internal/text";
  * @example
  *   isValidTAN("MUMA12345B") // true
  *   isValidTAN("MUM12345B")  // false
+ * @category Identity and tax
  */
 export function isValidTAN(value: string): boolean {
   const tan = compact(value);
