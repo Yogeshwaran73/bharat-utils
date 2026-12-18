@@ -3,6 +3,7 @@ export { isValidPAN } from "./isValidPAN";
 export { parsePAN, type ParsedPAN, type PANHolderType } from "./parsePAN";
 export { maskPAN } from "./maskPAN";
 export { isValidAadhaar } from "./isValidAadhaar";
+export { isValidAadhaarVID } from "./isValidAadhaarVID";
 export { maskAadhaar } from "./maskAadhaar";
 export { isValidVoterID } from "./isValidVoterID";
 export {
