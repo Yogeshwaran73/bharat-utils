@@ -38,11 +38,16 @@ describe("parseIndianNumber", () => {
     ["4 lac", 400000],
     ["45k", 45000],
     ["-12,000", -12000],
+    ["-₹1,000.00", -1000],
+    ["-Rs. 2,500", -2500],
+    ["-INR 1,00,000", -100000],
+    ["-₹1.5 crore", -15000000],
+    ["-₹0.00", 0],
   ])("reads %j", (text, expected) => {
     expect(parseIndianNumber(text)).toBe(expected);
   });
 
-  it.each(["", "twelve", "1.2.3", "5 million", "₹", "12,34,567 rupees"])(
+  it.each(["", "twelve", "1.2.3", "5 million", "₹", "12,34,567 rupees", "-₹-1000"])(
     "gives up on %j",
     (text) => {
       expect(parseIndianNumber(text)).toBeNull();
@@ -51,5 +56,8 @@ describe("parseIndianNumber", () => {
 
   it("round-trips formatINR", () => {
     expect(parseIndianNumber(formatINR(9876543.21))).toBe(9876543.21);
+    expect(parseIndianNumber(formatINR(-9876543.21))).toBe(-9876543.21);
+    expect(parseIndianNumber(formatINR(-1000))).toBe(-1000);
+    expect(parseIndianNumber(formatINR(-0))).toBe(0);
   });
 });
