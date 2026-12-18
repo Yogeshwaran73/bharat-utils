@@ -57,7 +57,7 @@ Works in Node 18+ and modern browsers. ESM and CommonJS builds, TypeScript types
 
 | Function | What it does |
 |---|---|
-| `isValidGSTIN` / `parseGSTIN` | Format, state code and checksum. Gives you the state and embedded PAN. |
+| `isValidGSTIN` / `parseGSTIN` | Format, state code and checksum, for every registration shape (regular, TDS, TCS, UIN, non-resident, OIDAR). Gives you the state, registration type and embedded PAN. |
 | `getStateFromGSTIN` | State from the first two digits |
 | `splitGST` | CGST + SGST/UTGST or IGST for a supply, exclusive or inclusive of tax |
 | `isValidCIN` / `parseCIN` | Listing status, industry code, state, year and company class |
