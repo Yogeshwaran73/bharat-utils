@@ -1,0 +1,16 @@
+{
+  "entryPoints": ["src/index.ts"],
+  "out": "docs",
+  "categoryOrder": [
+    "Identity and tax",
+    "Business",
+    "Banking and payments",
+    "Places",
+    "Phone",
+    "Numbers and money",
+    "Dates",
+    "*"
+  ],
+  "defaultCategory": "Other",
+  "githubPages": true
+}

@@ -31,6 +31,9 @@ toLakhCrore(15000000); // "1.5 crore"
 
 Works in Node 18+ and modern browsers. ESM and CommonJS builds, TypeScript types included.
 
+Browse the [API reference](https://yogeshwaran73.github.io/bharat-utils/) for generated function documentation and
+examples.
+
 ## How it behaves
 
 - **Forgiving input.** Validators ignore spaces, hyphens and case, so `"mh-12 ab 1234"` and `" abcpk1234f "` are fine.
