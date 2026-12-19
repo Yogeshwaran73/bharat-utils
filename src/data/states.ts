@@ -60,14 +60,20 @@ const rows: Row[] = [
   ["Puducherry", "PY", "Puducherry", "ut", "34", "PY"],
 ];
 
-export const STATES: readonly State[] = rows.map(([name, code, capital, type, gst, vehicle]) => ({
-  name,
-  code,
-  capital,
-  type,
-  gstCodes: gst.split(" "),
-  vehicleCodes: vehicle.split(" "),
-}));
+// The /*#__PURE__*/ annotations below matter: they tell bundlers the lookup
+// tables built at module load have no side effects, so importing one
+// unrelated helper (say isValidPAN) from the bundle can drop this table
+// instead of shipping every state. Keep them on new top-level constructions.
+export const STATES: readonly State[] = /*#__PURE__*/ rows.map(
+  ([name, code, capital, type, gst, vehicle]) => ({
+    name,
+    code,
+    capital,
+    type,
+    gstCodes: gst.split(" "),
+    vehicleCodes: vehicle.split(" "),
+  }),
+);
 
 function indexBy(key: (s: State) => string[]): Map<string, State> {
   const map = new Map<string, State>();
@@ -77,15 +83,15 @@ function indexBy(key: (s: State) => string[]): Map<string, State> {
   return map;
 }
 
-export const byCode = indexBy((s) => [s.code]);
-export const byGstCode = indexBy((s) => s.gstCodes);
-export const byVehicleCode = indexBy((s) => s.vehicleCodes);
+export const byCode = /*#__PURE__*/ indexBy((s) => [s.code]);
+export const byGstCode = /*#__PURE__*/ indexBy((s) => s.gstCodes);
+export const byVehicleCode = /*#__PURE__*/ indexBy((s) => s.vehicleCodes);
 
 /**
  * Union territories without a legislature charge UTGST instead of SGST.
  * Delhi, Puducherry and Jammu and Kashmir have legislatures, so they use SGST.
  */
-export const UTGST_REGIONS = new Set(["AN", "CH", "DH", "LA", "LD"]);
+export const UTGST_REGIONS = /*#__PURE__*/ new Set(["AN", "CH", "DH", "LA", "LD"]);
 
 /** GST codes that are valid in a GSTIN but aren't a state or UT. */
 export const GST_SPECIAL_CODES: Readonly<Record<string, string>> = {

@@ -14,6 +14,8 @@ export { maskPAN } from "./maskPAN";
 /** @category Identity and tax */
 export { isValidAadhaar } from "./isValidAadhaar";
 /** @category Identity and tax */
+export { isValidAadhaarVID } from "./isValidAadhaarVID";
+/** @category Identity and tax */
 export { maskAadhaar } from "./maskAadhaar";
 /** @category Identity and tax */
 export { isValidVoterID } from "./isValidVoterID";
@@ -25,12 +27,16 @@ export {
 } from "./parseDrivingLicence";
 /** @category Identity and tax */
 export { isValidTAN } from "./isValidTAN";
+/** @category Identity and tax */
+export { isValidUAN } from "./isValidUAN";
 
 // Business
 /** @category Business */
+export { isValidUdyamNumber, parseUdyamNumber, type ParsedUdyamNumber } from "./isValidUdyamNumber";
+/** @category Business */
 export { isValidGSTIN } from "./isValidGSTIN";
 /** @category Business */
-export { parseGSTIN, type ParsedGSTIN } from "./parseGSTIN";
+export { parseGSTIN, type ParsedGSTIN, type GSTRegistrationType } from "./parseGSTIN";
 /** @category Business */
 export { getStateFromGSTIN } from "./getStateFromGSTIN";
 /** @category Business */
@@ -39,6 +45,8 @@ export { splitGST, type GSTInput, type GSTBreakup } from "./splitGST";
 export { isValidCIN } from "./isValidCIN";
 /** @category Business */
 export { parseCIN, type ParsedCIN } from "./parseCIN";
+/** @category Business */
+export { isValidLLPIN } from "./isValidLLPIN";
 /** @category Business */
 export { isValidHSN } from "./isValidHSN";
 
@@ -85,6 +93,8 @@ export { formatIndianNumber, parseIndianNumber } from "./indianNumbers";
 export { toLakhCrore } from "./toLakhCrore";
 /** @category Numbers and money */
 export { numberToWordsIndian } from "./numberToWordsIndian";
+/** @category Numbers and money */
+export { amountInWords, type AmountInWordsOptions } from "./amountInWords";
 /** @category Numbers and money */
 export { toDevanagariDigits } from "./toDevanagariDigits";
 /** @category Numbers and money */

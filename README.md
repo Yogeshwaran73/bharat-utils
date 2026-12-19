@@ -8,7 +8,7 @@ If you've ever copied a PAN regex off Stack Overflow, hand-rolled lakh/crore com
 [![npm](https://img.shields.io/npm/v/@yogeshwarans7/bharat-utils)](https://www.npmjs.com/package/@yogeshwarans7/bharat-utils)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-Languages: English · [मराठी](README.mr.md)
+Languages: English · [मराठी](README.mr.md) · [বাংলা](README.bn.md)
 
 ```bash
 npm install @yogeshwarans7/bharat-utils
@@ -60,7 +60,7 @@ examples.
 
 | Function | What it does |
 |---|---|
-| `isValidGSTIN` / `parseGSTIN` | Format, state code and checksum. Gives you the state and embedded PAN. |
+| `isValidGSTIN` / `parseGSTIN` | Format, state code and checksum, for every registration shape (regular, TDS, TCS, UIN, non-resident, OIDAR). Gives you the state, registration type and embedded PAN. |
 | `getStateFromGSTIN` | State from the first two digits |
 | `splitGST` | CGST + SGST/UTGST or IGST for a supply, exclusive or inclusive of tax |
 | `isValidCIN` / `parseCIN` | Listing status, industry code, state, year and company class |
@@ -104,6 +104,7 @@ examples.
 | `fromDevanagariDigits` | `"२०२६"` → `"2026"` |
 | `toDevanagariDigits` | `"2026"` → `"२०२६"` |
 | `numberToWordsIndian` | `123456` → `"one lakh twenty-three thousand four hundred fifty-six"` |
+| `amountInWords` | `21.5` → `"Rupees Twenty-One and Fifty Paise Only"`; pass `{ case: "lower" }` for lowercase. |
 
 ### Dates
 
