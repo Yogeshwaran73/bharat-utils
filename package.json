@@ -55,11 +55,28 @@
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
     "format": "prettier --write src tests",
-    "lint": "prettier --check src tests"
+    "lint": "prettier --check src tests",
+    "size": "size-limit"
   },
+  "size-limit": [
+    {
+      "name": "ESM bundle",
+      "path": "dist/index.js",
+      "limit": "6.5 kB"
+    },
+    {
+      "name": "isValidPAN only",
+      "path": "dist/index.js",
+      "import": "{ isValidPAN }",
+      "limit": "1.7 kB"
+    }
+  ],
   "devDependencies": {
     "fast-check": "^4.11.1",
+    "@size-limit/esbuild": "^12.1.0",
+    "@size-limit/file": "^12.1.0",
     "prettier": "^3.10.2",
+    "size-limit": "^12.1.0",
     "tsup": "^8.3.0",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"

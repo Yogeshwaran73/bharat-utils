@@ -26,3 +26,6 @@ jobs:
         env:
           TZ: Pacific/Kiritimati
       - run: npm run build
+      # Fails when the ESM bundle (or a single-helper import) grows past
+      # the budgets in package.json's "size-limit" config.
+      - run: npm run size
