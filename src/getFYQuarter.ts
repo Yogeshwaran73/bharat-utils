@@ -5,6 +5,7 @@ import { calendarDay, requireDate, type DateOptions } from "./internal/dates";
  *
  * @example
  *   getFYQuarter(new Date("2026-12-05")) // "Q3"
+ * @category Dates
  */
 export function getFYQuarter(date: Date, options: DateOptions = {}): "Q1" | "Q2" | "Q3" | "Q4" {
   const { month } = calendarDay(requireDate(date), options.timeZone);

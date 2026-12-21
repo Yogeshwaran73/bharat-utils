@@ -1,6 +1,8 @@
 import { BANKS } from "./data/banks";
 import { compact } from "./internal/text";
 
+/** The parts an IFSC encodes.
+ * @category Banking and payments */
 export interface ParsedIFSC {
   ifsc: string;
   bankCode: string;
@@ -16,6 +18,7 @@ export interface ParsedIFSC {
  * @example
  *   parseIFSC("SBIN0001234")
  *   // { ifsc: "SBIN0001234", bankCode: "SBIN", bank: "State Bank of India", branchCode: "001234" }
+ * @category Banking and payments
  */
 export function parseIFSC(value: string): ParsedIFSC | null {
   const ifsc = compact(value);

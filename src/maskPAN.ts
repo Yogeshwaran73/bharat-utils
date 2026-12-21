@@ -6,6 +6,7 @@ import { compact, requireString } from "./internal/text";
  *
  * @example
  *   maskPAN("abcpk1234f") // "XXXXXX234F"
+ * @category Identity and tax
  */
 export function maskPAN(value: string): string {
   const pan = compact(requireString(value, "PAN"))!;

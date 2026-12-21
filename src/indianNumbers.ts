@@ -8,6 +8,7 @@ import { requireFiniteNumber } from "./internal/text";
  *   formatIndianNumber(123456789)       // "12,34,56,789"
  *   formatIndianNumber(1234.5)          // "1,234.5"
  *   formatIndianNumber(1234.5, 2)       // "1,234.50"
+ * @category Numbers and money
  */
 export function formatIndianNumber(value: number, decimals?: number): string {
   requireFiniteNumber(value, "value");
@@ -34,6 +35,7 @@ const UNITS: [RegExp, number][] = [
  *   parseIndianNumber("1.5 crore")     // 15000000
  *   parseIndianNumber("Rs 2.25 lakhs") // 225000
  *   parseIndianNumber("twelve")        // null
+ * @category Numbers and money
  */
 export function parseIndianNumber(text: string): number | null {
   if (typeof text !== "string") return null;

@@ -5,6 +5,7 @@ import { compact, requireString } from "./internal/text";
  *
  * @example
  *   maskAadhaar("2345 6789 0124") // "XXXX XXXX 0124"
+ * @category Identity and tax
  */
 export function maskAadhaar(value: string): string {
   const digits = compact(requireString(value, "Aadhaar number"))!;

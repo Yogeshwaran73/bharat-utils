@@ -1,0 +1,22 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["src/index.ts"],
+  "out": "docs",
+  "excludePrivate": true,
+  "excludeInternal": true,
+  "intentionallyNotExported": ["ZERO_CODE_POINTS"],
+  "categorizeByGroup": true,
+  "categoryOrder": [
+    "Identity and tax",
+    "Business",
+    "Banking and payments",
+    "Places",
+    "Phone",
+    "Numbers and money",
+    "Dates",
+    "*"
+  ],
+  "navigation": {
+    "includeCategories": true
+  }
+}

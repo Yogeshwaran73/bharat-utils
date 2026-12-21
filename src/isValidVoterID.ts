@@ -6,6 +6,7 @@ import { compact } from "./internal/text";
  * @example
  *   isValidVoterID("abc1234567") // true
  *   isValidVoterID("AB12345678") // false
+ * @category Identity and tax
  */
 export function isValidVoterID(value: string): boolean {
   const epic = compact(value);

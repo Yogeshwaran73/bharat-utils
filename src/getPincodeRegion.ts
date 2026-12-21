@@ -2,6 +2,8 @@ import { PIN_PREFIXES, ZONES } from "./data/pincodes";
 import { byCode } from "./data/states";
 import { compact } from "./internal/text";
 
+/** What a PIN code's prefix tells you: the postal zone and the likely state(s).
+ * @category Places */
 export interface PincodeRegion {
   pincode: string;
   /** "North", "West", "South", "East" or "Army Postal Service". */
@@ -23,6 +25,7 @@ export interface PincodeRegion {
  * @example
  *   getPincodeRegion("560034") // { pincode: "560034", zone: "South", states: ["Karnataka"] }
  *   getPincodeRegion("800001") // { pincode: "800001", zone: "East", states: ["Bihar", "Jharkhand"] }
+ * @category Places
  */
 export function getPincodeRegion(value: string): PincodeRegion | null {
   const pincode = compact(value);

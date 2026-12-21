@@ -1,3 +1,7 @@
+/**
+ * One state or union territory.
+ * @category Places
+ */
 export interface State {
   name: string;
   /** Short code, e.g. "MH". Usually the same letters as on vehicle plates. */
@@ -64,6 +68,11 @@ const rows: Row[] = [
 // tables built at module load have no side effects, so importing one
 // unrelated helper (say isValidPAN) from the bundle can drop this table
 // instead of shipping every state. Keep them on new top-level constructions.
+/**
+ * Every state and union territory, with its capital, GST state codes and
+ * vehicle plate codes.
+ * @category Places
+ */
 export const STATES: readonly State[] = /*#__PURE__*/ rows.map(
   ([name, code, capital, type, gst, vehicle]) => ({
     name,

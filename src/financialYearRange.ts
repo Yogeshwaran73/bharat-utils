@@ -6,6 +6,8 @@ import {
   type DateOptions,
 } from "./internal/dates";
 
+/** First and last day of a financial year, as calendar dates.
+ * @category Dates */
 export interface FinancialYearRange {
   label: string;
   /** "YYYY-04-01" */
@@ -21,6 +23,7 @@ export interface FinancialYearRange {
  * @example
  *   getFinancialYearRange(new Date("2026-12-05"))
  *   // { label: "FY 2026-27", startDate: "2026-04-01", endDate: "2027-03-31" }
+ * @category Dates
  */
 export function getFinancialYearRange(date: Date, options: DateOptions = {}): FinancialYearRange {
   const start = financialYearStart(calendarDay(requireDate(date), options.timeZone));
@@ -37,6 +40,7 @@ export function getFinancialYearRange(date: Date, options: DateOptions = {}): Fi
  *
  * @example
  *   getAssessmentYear(new Date("2026-12-05")) // "AY 2027-28"
+ * @category Dates
  */
 export function getAssessmentYear(date: Date, options: DateOptions = {}): string {
   const start = financialYearStart(calendarDay(requireDate(date), options.timeZone)) + 1;

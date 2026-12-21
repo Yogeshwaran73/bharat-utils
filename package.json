@@ -55,12 +55,14 @@
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
     "format": "prettier --write src tests",
-    "lint": "prettier --check src tests"
+    "lint": "prettier --check src tests",
+    "docs": "typedoc"
   },
   "devDependencies": {
     "fast-check": "^4.11.1",
     "prettier": "^3.10.2",
     "tsup": "^8.3.0",
+    "typedoc": "^0.28.20",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
   },
