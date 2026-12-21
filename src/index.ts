@@ -37,6 +37,7 @@ export { createUPILink, parseUPILink, type UPIPayment, type ParsedUPILink } from
 export { STATES, type State } from "./STATES";
 export { isValidPincode } from "./isValidPincode";
 export { getPincodeRegion, type PincodeRegion } from "./getPincodeRegion";
+export { isPincodeInState } from "./isPincodeInState";
 export { isValidVehicleNumber } from "./isValidVehicleNumber";
 export { parseVehicleNumber, type ParsedVehicleNumber } from "./parseVehicleNumber";
 export { getStateFromVehicleNumber } from "./getStateFromVehicleNumber";
